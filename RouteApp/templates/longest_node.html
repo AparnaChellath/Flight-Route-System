@@ -1,0 +1,47 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- Bootstrap CSS -->
+  <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.0.0-beta1/css/bootstrap.min.css" />
+
+  <!-- Font Awesome (Optional) -->
+  <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.2/css/all.min.css" />
+
+  <title>Longest Duration Node</title>
+</head>
+
+<body class="d-flex vw-100 vh-100 align-items-center justify-content-center bg-light">
+    
+ <div class="position-absolute top-0 start-0 m-3">
+    <a href="{% url 'home_view' %}" class="btn btn-outline-primary">
+      <i class="fas fa-home"></i> Home
+    </a>
+  </div>
+
+  <div class="card shadow p-4 text-center" style="width: 100%; max-width: 500px;">
+    <h4 class="card-title mb-4">
+      <i class="fas fa-clock text-primary"></i> Longest Duration Node
+    </h4>
+
+    {% if node %}
+      <div class="alert alert-success">
+        <strong>{{ node.airport_code }}</strong> – {{ node.duration }} mins
+      </div>
+    {% else %}
+      <div class="alert alert-warning">
+        No routes found.
+      </div>
+    {% endif %}
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.0.0-beta1/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

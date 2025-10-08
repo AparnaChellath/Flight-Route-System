@@ -1,0 +1,57 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- Bootstrap CSS -->
+  <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.0.0-beta1/css/bootstrap.min.css" />
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.2/css/all.min.css" />
+
+  <title>Shortest Duration Between Airports</title>
+</head>
+
+<body class="d-flex vw-100 vh-100 align-items-center justify-content-center bg-light">
+
+ 
+  <div class="position-absolute top-0 start-0 m-3">
+    <a href="{% url 'home_view' %}" class="btn btn-outline-primary">
+      <i class="fas fa-home"></i> Home
+    </a>
+  </div>
+
+  <div class="card shadow p-4" style="width: 100%; max-width: 500px;">
+    <h4 class="card-title text-center mb-4">
+      <i class="fas fa-route text-primary"></i> Shortest Duration Between Two Airports
+    </h4>
+
+    <form method="post">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <div class="d-grid">
+        <button type="submit" class="btn btn-primary">Search</button>
+      </div>
+    </form>
+
+    {% if shortest %}
+    <div class="alert alert-success mt-3">
+      Shortest in-between: <strong>{{ shortest.airport_code }}</strong> ({{ shortest.duration }} mins)
+    </div>
+    {% elif form.is_bound %}
+    <div class="alert alert-warning mt-3">
+      No route found between the selected airports.
+    </div>
+    {% endif %}
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.0.0-beta1/js/bootstrap.bundle.min.js">
+  </script>
+</body>
+
+</html>
